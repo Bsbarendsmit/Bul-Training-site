@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUL Training | Build Under Load</title>
+  <meta name="description" content="Build Under Load Training by Barend Smit. Structured CrossFit, engine, and daily functional fitness programming." />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --card: #151518;
+      --border: #26262b;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --volt: #d4ff00;
+      --gold: #f5c518;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: rgba(11,11,12,0.92);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .logo { font-weight: 900; letter-spacing: 1px; font-size: 1.15rem; }
+    .logo span { color: var(--volt); }
+    .btn {
+      display: inline-block;
+      background: var(--volt);
+      color: #0b0b0c;
+      font-weight: 800;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn:hover { background: var(--gold); }
+    .btn-outline {
+      background: transparent;
+      color: var(--volt);
+      border: 1px solid var(--volt);
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; }
+    .hero { text-align: center; padding: 4.5rem 1.5rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--volt);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.1; margin-bottom: 1rem; font-weight: 900; }
+    h1 span { color: var(--volt); }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 2rem; font-size: 1.05rem; }
+    h2 { font-size: 1.8rem; margin-bottom: 1.25rem; font-weight: 800; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { color: var(--volt); margin-bottom: 0.5rem; font-size: 1.25rem; }
+    .card p { color: var(--muted); margin-bottom: 1.25rem; font-size: 0.95rem; }
+    .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
+    .day {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .day strong { color: var(--volt); display: block; margin-bottom: 0.25rem; font-size: 0.85rem; text-transform: uppercase; }
+    .day span { color: var(--muted); font-size: 0.9rem; }
+    form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: grid;
+      gap: 1rem;
+      max-width: 600px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b0b0c;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.75rem;
+    }
+    .modal-box h3 { color: var(--volt); margin-bottom: 0.75rem; }
+    .modal-box ul { margin: 0.75rem 0 1.5rem 1.25rem; color: var(--muted); }
+    .modal-box li { margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">BUL <span>TRAINING</span></div>
+    <a href="#apply" class="btn">Apply Now</a>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Build Under Load • In Partnership with Bounty Fitness</div>
+    <h1>Strength Meets <span>Relentless Engine</span></h1>
+    <p>Structured online programming built by CrossFit Games team athlete and triathlete Barend Smit. Designed for athletes who want measurable progress under load.</p>
+    <a href="#tracks" class="btn">Explore Tracks</a>
+  </section>
+
+  <section id="tracks" class="container">
+    <h2>Training Tracks</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>BUL Compete</h3>
+          <p>High-volume competitive CrossFit programming for athletes targeting Quarterfinals, Semifinals, and podium finishes.</p>
+        </div>
+        <button class="btn btn-outline" onclick="openModal('compete')">View Details</button>
+      </div>
+      <div class="card">
+        <div>
+          <h3>BUL Engine</h3>
+          <p>Dedicated aerobic capacity, threshold pacing, and erg/running progressions built to elevate your work capacity.</p>
+        </div>
+        <button class="btn btn-outline" onclick="openModal('engine')">View Details</button>
+      </div>
+      <div class="card">
+        <div>
+          <h3>BUL Daily</h3>
+          <p>60-minute functional strength and conditioning sessions for busy athletes who still want to train with purpose.</p>
+        </div>
+        <button class="btn btn-outline" onclick="openModal('daily')">View Details</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2>Weekly Split (Mon – Sat)</h2>
+    <div class="split-grid">
+      <div class="day"><strong>Monday</strong><span>Heavy Lower + Metcon</span></div>
+      <div class="day"><strong>Tuesday</strong><span>Oly Technique + Engine</span></div>
+      <div class="day"><strong>Wednesday</strong><span>Gymnastics + Threshold</span></div>
+      <div class="day"><strong>Thursday</strong><span>Active Recovery / Aerobic</span></div>
+      <div class="day"><strong>Friday</strong><span>Heavy Upper + Sprint</span></div>
+      <div class="day"><strong>Saturday</strong><span>Long Partner / Team Grinder</span></div>
+    </div>
+  </section>
+
+  <section id="apply" class="container">
+    <h2>Apply for BUL Training</h2>
+    <form onsubmit="event.preventDefault(); alert('Application received! Barend will be in touch soon.'); this.reset();">
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email Address" required />
+      <select required>
+        <option value="">Select Your Track</option>
+        <option value="BUL Compete">BUL Compete</option>
+        <option value="BUL Engine">BUL Engine</option>
+        <option value="BUL Daily">BUL Daily</option>
+      </select>
+      <textarea rows="4" placeholder="Tell us about your current training and goals..." required></textarea>
+      <button type="submit" class="btn">Submit Application</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2026 Build Under Load Training (Pty) Ltd • Coached by Barend Smit • Bounty Fitness
+  </footer>
+
+  <div id="modal" class="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc" style="color: var(--muted);"></p>
+      <ul id="modal-list"></ul>
+      <button class="btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const tracks = {
+      compete: {
+        title: "BUL Compete",
+        desc: "Built for competitive functional fitness athletes.",
+        items: ["90–120 min daily sessions (Mon–Sat)", "Olympic weightlifting & strength cycles", "High-skill gymnastics under fatigue", "Competition-style metcons & pacing"]
+      },
+      engine: {
+        title: "BUL Engine",
+        desc: "Pure aerobic and anaerobic capacity development.",
+        items: ["Structured Concept2 Row, SkiErg & running intervals", "Threshold & Zone 2 progressions", "3–5 sessions per week", "Ideal add-on or standalone endurance track"]
+      },
+      daily: {
+        title: "BUL Daily",
+        desc: "Efficient, high-impact daily training.",
+        items: ["60-minute structured sessions", "Strength + conditioning every day", "Scalable movements for all levels", "Consistent year-round progression"]
+      }
+    };
+    function openModal(key) {
+      const t = tracks[key];
+      document.getElementById("modal-title").textContent = t.title;
+      document.getElementById("modal-desc").textContent = t.desc;
+      document.getElementById("modal-list").innerHTML = t.items.map(i => `<li>${i}</li>`).join("");
+      document.getElementById("modal").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+  </script>
+</body>
+</html>
