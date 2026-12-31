@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUL Training | Build Under Load Online Programming</title>
+  <meta name="description" content="Build Under Load (BUL Training) — Structured CrossFit, endurance, and functional fitness programming by 2026 CrossFit Games athlete Barend Smit." />
+  <link rel="canonical" href="https://bsbarendsmit.github.io/Bul-Training-site/" />
+  <meta property="og:title" content="BUL Training | Build Under Load" />
+  <meta property="og:description" content="Structured strength, engine, and competition programming built by 2026 CrossFit Games athlete Barend Smit. Tracks starting from R399/month." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bsbarendsmit.github.io/Bul-Training-site/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #18181e;
+      --border: #27272f;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --volt: #d4ff00;
+      --volt-dim: rgba(212, 255, 0, 0.12);
+      --volt-hover: #e2ff4d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .brand span {
+      color: var(--volt);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--volt);
+      color: #09090b;
+    }
+
+    .btn-primary:hover {
+      background: var(--volt-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--volt);
+      color: var(--volt);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 72px;
+      background: radial-gradient(circle at 50% 0%, rgba(212, 255, 0, 0.11), transparent 58%);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--volt-dim);
+      border: 1px solid rgba(212, 255, 0, 0.35);
+      color: var(--volt);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 5.2rem);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--volt);
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 760px;
+      margin: 52px auto 0;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--volt);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* Tracks */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .track-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .track-card:hover {
+      border-color: var(--volt);
+      transform: translateY(-3px);
+    }
+
+    .track-card.featured {
+      border-color: rgba(212, 255, 0, 0.55);
+      background: linear-gradient(180deg, rgba(212, 255, 0, 0.06) 0%, var(--surface) 45%);
+    }
+
+    .track-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--volt);
+      margin-bottom: 8px;
+    }
+
+    .track-card h3 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 14px 0 18px;
+    }
+
+    .price-amount {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--volt);
+    }
+
+    .price-period {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .track-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .track-list {
+      list-style: none;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .track-list li::before {
+      content: "✓";
+      color: var(--volt);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .track-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .track-actions .btn {
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+    }
+
+    /* Weekly Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .day-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.25rem;
+      color: var(--volt);
+      margin-bottom: 6px;
+    }
+
+    .day-focus {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .day-sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* About / Coach */
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-box h3 {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+    }
+
+    .about-box h3 span {
+      color: var(--volt);
+    }
+
+    .about-box p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.97rem;
+    }
+
+    .cred-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cred-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--volt);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .cred-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .cred-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Application Form */
+    .form-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--volt);
+    }
+
+    .submit-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .direct-contact {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .direct-contact a {
+      color: var(--volt);
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 500px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal h3 {
+      font-size: 2rem;
+      margin-bottom: 4px;
+    }
+
+    .modal-price {
+      color: var(--volt);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .about-box {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .stats-bar {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .submit-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">BUL <span>TRAINING</span></a>
+      <nav class="nav-links">
+        <a href="#tracks">Tracks &amp; Pricing</a>
+        <a href="#split">Weekly Split</a>
+        <a href="#coach">The Programmer</a>
+        <a href="#apply" class="btn btn-primary" style="padding: 9px 16px; color: #09090b;">Join Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Build Under Load &bull; Online Programming</div>
+        <h1>BUILT FOR WORK.<br /><span>TESTED UNDER LOAD.</span></h1>
+        <p>Structured strength, relentless engine work, and competition-tested functional fitness programming designed to make you stronger, faster, and harder to break.</p>
+        <div class="hero-actions">
+          <a href="#tracks" class="btn btn-primary">View Tracks &amp; Pricing</a>
+          <a href="#apply" class="btn btn-outline">Start Your Track</a>
+        </div>
+
+        <div class="stats-bar">
+          <div>
+            <div class="stat-num">3 TRACKS</div>
+            <div class="stat-label">Compete &bull; Engine &bull; Daily</div>
+          </div>
+          <div>
+            <div class="stat-num">6 DAYS / WK</div>
+            <div class="stat-label">Monday to Saturday Structure</div>
+          </div>
+          <div>
+            <div class="stat-num">FROM R399</div>
+            <div class="stat-label">Per Month &bull; No Fluff</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracks">
+      <div class="container">
+        <div class="section-head">
+          <h2>TRAINING TRACKS</h2>
+          <p>Pick the track that matches your schedule, equipment, and competitive goals.</p>
+        </div>
+
+        <div class="tracks-grid">
+          <!-- BUL Compete -->
+          <div class="track-card featured">
+            <div>
+              <div class="track-tag">Most Comprehensive</div>
+              <h3>BUL COMPETE</h3>
+              <div class="price">
+                <span class="price-amount">R599</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <p class="track-desc">Built for competitive CrossFit and functional fitness athletes preparing for qualifiers, throwdowns, and podium finishes.</p>
+              <ul class="track-list">
+                <li>90–120 min structured daily sessions</li>
+                <li>Olympic lifting &amp; heavy strength cycles</li>
+                <li>High-skill gymnastics under fatigue</li>
+                <li>Competition pacing &amp; mixed-modal metcons</li>
+              </ul>
+            </div>
+            <div class="track-actions">
+              <button class="btn btn-outline" onclick="openModal('compete')">Details</button>
+              <button class="btn btn-primary" onclick="selectTrack('BUL Compete (R599/mo)')">Select Track</button>
+            </div>
+          </div>
+
+          <!-- BUL Engine -->
+          <div class="track-card">
+            <div>
+              <div class="track-tag">Aerobic &amp; Hybrid</div>
+              <h3>BUL ENGINE</h3>
+              <div class="price">
+                <span class="price-amount">R499</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <p class="track-desc">Dedicated conditioning and hybrid endurance programming for athletes who want a bigger gas tank on the ergs and road.</p>
+              <ul class="track-list">
+                <li>Rowing, SkiErg, Bike &amp; running intervals</li>
+                <li>Threshold, VO2 max &amp; Zone 2 pacing</li>
+                <li>Triathlon &amp; hybrid-race friendly</li>
+                <li>Easy to pair with your own strength work</li>
+              </ul>
+            </div>
+            <div class="track-actions">
+              <button class="btn btn-outline" onclick="openModal('engine')">Details</button>
+              <button class="btn btn-primary" onclick="selectTrack('BUL Engine (R499/mo)')">Select Track</button>
+            </div>
+          </div>
+
+          <!-- BUL Daily -->
+          <div class="track-card">
+            <div>
+              <div class="track-tag">60-Minute Sessions</div>
+              <h3>BUL DAILY</h3>
+              <div class="price">
+                <span class="price-amount">R399</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <p class="track-desc">High-return functional fitness for busy athletes who want to get strong, stay lean, and train with purpose in 60 minutes.</p>
+              <ul class="track-list">
+                <li>60-minute complete daily workouts</li>
+                <li>Strength + conditioning balanced weekly</li>
+                <li>Clear scaling options for every movement</li>
+                <li>Consistent progression without burnout</li>
+              </ul>
+            </div>
+            <div class="track-actions">
+              <button class="btn btn-outline" onclick="openModal('daily')">Details</button>
+              <button class="btn btn-primary" onclick="selectTrack('BUL Daily (R399/mo)')">Select Track</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="split" style="background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <h2>MONDAY – SATURDAY SPLIT</h2>
+          <p>Every week follows an intentional rhythm so you can push hard without redlining into injury.</p>
+        </div>
+
+        <div class="split-grid">
+          <div class="day-card">
+            <div class="day-name">MONDAY</div>
+            <div class="day-focus">Lower Strength + Metcon</div>
+            <div class="day-sub">Squat progression &amp; mixed-modal intensity</div>
+          </div>
+          <div class="day-card">
+            <div class="day-name">TUESDAY</div>
+            <div class="day-focus">Engine &amp; Gymnastics</div>
+            <div class="day-sub">Erg/run intervals &amp; skill density</div>
+          </div>
+          <div class="day-card">
+            <div class="day-name">WEDNESDAY</div>
+            <div class="day-focus">Olympic Lifting + Core</div>
+            <div class="day-sub">Snatch/Clean mechanics &amp; midline work</div>
+          </div>
+          <div class="day-card">
+            <div class="day-name">THURSDAY</div>
+            <div class="day-focus">Aerobic Flush / Threshold</div>
+            <div class="day-sub">Controlled pacing, Zone 2 &amp; mobility</div>
+          </div>
+          <div class="day-card">
+            <div class="day-name">FRIDAY</div>
+            <div class="day-focus">Upper Strength + Grit</div>
+            <div class="day-sub">Pressing, pulling &amp; competition tester</div>
+          </div>
+          <div class="day-card">
+            <div class="day-name">SATURDAY</div>
+            <div class="day-focus">Long Grinder / Partner</div>
+            <div class="day-sub">High-volume endurance &amp; heavy carries</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coach">
+      <div class="container">
+        <div class="about-box">
+          <div>
+            <div class="badge" style="margin-bottom: 12px;">Athlete &amp; Head Programmer</div>
+            <h3>MEET <span>BAREND SMIT</span></h3>
+            <p>BUL Training isn't written from behind a desk—it's built by an athlete who lives in the trenches every day. As a 2026 CrossFit Games team competitor and Africa Semifinal champion, Barend knows what it takes to peak for high-level competition while balancing heavy strength, high-skill gymnastics, and relentless endurance.</p>
+            <p>Combining his competitive CrossFit career with Olympic-distance triathlon racing, ergometer pacing, and years of hands-on coaching—from everyday gym athletes to youth sprinters and hurdlers—Barend programs with one rule: every rep, rest period, and percentage has a purpose. No random workouts, just measurable progress under load.</p>
+          </div>
+          <div class="cred-list">
+            <div class="cred-item">
+              <div class="cred-title">2026 CrossFit Games Athlete</div>
+              <div class="cred-sub">Competed on the world stage in San Jose, California.</div>
+            </div>
+            <div class="cred-item">
+              <div class="cred-title">1st Place &mdash; Africa CrossFit Semifinal (2026)</div>
+              <div class="cred-sub">Proven competition preparation, pacing, and peaking strategy.</div>
+            </div>
+            <div class="cred-item">
+              <div class="cred-title">Hybrid &amp; Endurance Athlete</div>
+              <div class="cred-sub">Olympic-distance triathlete, sub-7 2K rower, and road runner.</div>
+            </div>
+            <div class="cred-item">
+              <div class="cred-title">Full-Time Coach &amp; Programmer</div>
+              <div class="cred-sub">Coaching functional fitness, Olympic lifting, and youth speed/hurdles daily.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply">
+      <div class="container">
+        <div class="section-head">
+          <h2>START YOUR TRACK</h2>
+          <p>Fill in your details below and send your application directly to Barend via WhatsApp or Email.</p>
+        </div>
+
+        <div class="form-wrap">
+          <form id="bulForm" onsubmit="return false;">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="Your name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="track">Choose Your Track</label>
+              <select id="track" required>
+                <option value="BUL Compete (R599/mo)">BUL Compete &mdash; R599 / month</option>
+                <option value="BUL Engine (R499/mo)">BUL Engine &mdash; R499 / month</option>
+                <option value="BUL Daily (R399/mo)">BUL Daily &mdash; R399 / month</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="level">Current Training Level</label>
+              <select id="level">
+                <option value="Beginner / Getting back into it">Beginner / Getting back into it</option>
+                <option value="Intermediate (trains 4-5x/week)">Intermediate (trains 4–5x/week)</option>
+                <option value="Competitive Athlete">Competitive Athlete</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="goals">Your Goals or Questions</label>
+              <textarea id="goals" rows="3" placeholder="Tell me what you're training for, equipment available, or any injuries..."></textarea>
+            </div>
+
+            <div class="submit-row">
+              <button type="button" class="btn btn-primary" onclick="sendWhatsApp()">Send via WhatsApp</button>
+              <button type="button" class="btn btn-outline" onclick="sendEmail()">Send via Email</button>
+            </div>
+          </form>
+
+          <div class="direct-contact">
+            Prefer to reach out directly? Call/WhatsApp <a href="https://wa.me/27728686238" target="_blank">072 868 6238</a> or email <a href="mailto:bsbarendsmit@gmail.com">bsbarendsmit@gmail.com</a>.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-price" id="modalPrice"></div>
+      <p id="modalBody"></p>
+      <button class="btn btn-primary" style="width: 100%;" id="modalSelectBtn">Choose This Track</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 BUL Training (Build Under Load). All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const trackDetails = {
+      compete: {
+        title: "BUL COMPETE",
+        price: "R599 / month",
+        value: "BUL Compete (R599/mo)",
+        body: "Designed for athletes who want to compete at throwdowns, qualifiers, and Semifinal-level events. Expect structured strength cycles, Olympic weightlifting progressions, high-skill gymnastics under fatigue, and competition-paced conditioning 6 days a week."
+      },
+      engine: {
+        title: "BUL ENGINE",
+        price: "R499 / month",
+        value: "BUL Engine (R499/mo)",
+        body: "Built to expand your aerobic and anaerobic capacity across the Concept2 RowErg, SkiErg, Bike, and running. Includes Zone 2 base work, lactate threshold pieces, and race-pace intervals—ideal as a standalone endurance track or add-on."
+      },
+      daily: {
+        title: "BUL DAILY",
+        price: "R399 / month",
+        value: "BUL Daily (R399/mo)",
+        body: "One focused 60-minute session per day. Combines progressive strength work with smart conditioning and clear scaling options so you can build muscle, improve your engine, and stay consistent around a busy work schedule."
+      }
+    };
+
+    function openModal(key) {
+      const data = trackDetails[key];
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalPrice").textContent = data.price;
+      document.getElementById("modalBody").textContent = data.body;
+      document.getElementById("modalSelectBtn").onclick = function () {
+        closeModal();
+        selectTrack(data.value);
+      };
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function selectTrack(trackValue) {
+      document.getElementById("track").value = trackValue;
+      document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function buildMessage() {
+      const name = document.getElementById("name").value.trim() || "New Athlete";
+      const track = document.getElementById("track").value;
+      const level = document.getElementById("level").value;
+      const goals = document.getElementById("goals").value.trim() || "Ready to get started!";
+      return `Hi Barend, I'd like to join BUL Training!\n\nName: ${name}\nTrack: ${track}\nLevel: ${level}\nGoals: ${goals}`;
+    }
+
+    function sendWhatsApp() {
+      const msg = encodeURIComponent(buildMessage());
+      window.open(`https://wa.me/27728686238?text=${msg}`, "_blank");
+    }
+
+    function sendEmail() {
+      const track = document.getElementById("track").value;
+      const subject = encodeURIComponent(`BUL Training Application - ${track}`);
+      const body = encodeURIComponent(buildMessage());
+      window.location.href = `mailto:bsbarendsmit@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
